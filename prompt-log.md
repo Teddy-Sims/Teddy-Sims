@@ -42,3 +42,13 @@ The first two entries below were reconstructed on 2026-09-27 from retained conve
 **What was wrong:** The draft required a final review to ensure that the underlying assumptions of the model were clearly understood and that all feedback points had been responded to.
 
 **How it was caught:** I skipped logging the revision and it was identified in class discussion, then again in the revision feedback sweep from 29 September.
+
+## 2026-12-02 — Stage 1.2 Specification Development
+
+**What I asked:** Review my professor's rubric and previous feedback. I asked ChatGPT to review the input table I drafted and flag incorrect values, units, duplicate names, and circular formulas. I asked ChatGPT to identify where a builder would have to guess, name terms I hadn’t defined, and ask me what was missing. I asked it to leave the wording and decisions to me.
+
+**What AI produced:** Corrections to nomenclature in my inputs, an overview of how to build the structure and the larger processes for understanding the case and building the workbook. 
+
+**What was wrong:** I copied the carrot labor formula into MES_HRS, using TOM_HRS / 3. I also reused three tomato input names for mesclun. That gave mesclun the wrong labor input and duplicated names the workbook needed to keep distinct. My Purpose section said to maximize revenue, while my Solver instructions said to maximize season profit. That gave the builder two different objectives. My TEMP_HRS_CAP formula referenced MAX_TEMP_FIELD_HRS, which already depended on TEMP_HRS_CAP. That created a circular reference.
+
+**How it was caught:** ChatGPT flagged the copied formula and duplicate names while reviewing my table. The case’s crop table gives mesclun labor as TOM_HRS / 2, or 1.25 hours per week per bed. ChatGPT flagged the inconsistency between the two sections. The assignment’s objective is season profit after costs. ChatGPT traced the two formulas and flagged that each depended on the other. The per-worker calculation starts with TEMP_HPW * WEEKS, which gives 1,440 hours for one worker.
