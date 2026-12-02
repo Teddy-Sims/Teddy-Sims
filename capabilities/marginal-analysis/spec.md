@@ -268,5 +268,10 @@ labels the mix as infeasible and any displayed profit as hypothetical.
 | `Checks` | Display the original prediction's land and labor results, including the labor shortfall in hours. For each numerical acceptance check, show the actual result, expected result, tolerance, and pass/fail status. Show pass/fail results for the constraint and workbook integrity checks. |
 
 ## Audit findings
-Added AFTER the build. For each check: what you checked, what you found, what
-you did about it.
+
+| What was checked | What I found | What I did about it | 
+|---|---|---|
+| Checked original prediction column to verify 20 tomatoes, 14 carrots and 30 mesclun beds | The test passed each row of checks where it should have and failed where it should not have | Element is correct. The workbook calculated each of the expected inputs correctly |
+| q=1 by hand | One bed of tomatoes should need (1 x 2.5 x 36 x 1.10) hours | The result should produce 99 hours. After checking the checks tab, row 13 contains the test and correctly predicts 99 hours in the actual and expected rows - and has a PASS status in cell F:13 | 
+| Cross check against the Farm Profit Lab | Compared intermediate marginal cost of 5 tomatoes, 5 carrots and 0 mesclun. Under Marginal analysis, the Lab shows that adding the sixth tomato bed contributes $3,894 in additional profit. At the $8,800 price per bed, that implies $4,906 in marginal cost. | Compared that with Checks sheet, cell C37, which shows $4,906.28. The difference is about $0.28, within the $1 tolerance. |
+| Two Solver starting points: 0/0/0 and 20/0/0 | For 0/0/0, the scenario was feasible and differs from the target. The 20/0/0 is infeasible. | Neither row shows a successful Solver result. But match the values returned. |
