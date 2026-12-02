@@ -66,3 +66,13 @@ If anything in the spec is ambiguous, ask me questions before you build.
 **What was wrong:** There was a question on labeling a price crossing and and asking if the native Solver runs should be recorded in desktop after delivery. Structure describes the cost of the next bed, while Calculation logic and Conventions assign marginal cost to the bed added. Using the bed-added convention, marginal cost first exceeds price at beds 11 / 11 / 7. The preceding counts are 10 / 10 / 6, your acceptance targets. Carrots and mesclun also cross back below price later. I chose to display marginal cost on the bed-added row, reporting 10 / 10 / 6 as the counts immediately before the first upward crossings, and marking any later crossings.
 
 **How it was caught:** ChatGPT flagged the details needed before it built the excel model. 
+
+## 2026-12-02 — Stage 1.3 Finish Audit for Analysis + Prompt Log
+
+**What I asked:** As I completed each check, I asked Chat GPT to verify that I had received the correct result and completed the prompt in accordance with the rubric.
+
+**What AI produced:** It reviewed my screenshot of the two Solver run records. It explained how to compare the workbook with my hand calculation, the Farm Profit Lab, and the published benchmark.
+
+**What was wrong:** The two rows labeled as final Solver results still showed the starting mixes, `0 / 0 / 0` and `20 / 0 / 0`. The first mix was feasible but had a $20,000 loss. The second exceeded the farm’s labor capacity. Neither row showed the benchmark solution of 10 tomato, 20 carrot, and 30 mesclun beds.
+
+**How it was caught:** ChatGPT compared the recorded bed counts with the starting values and the published benchmark. The workbook also flagged the first run as “Feasible, differs from target” and the second as “Infeasible.” My next step is to rerun Solver from both starting points and record the bed counts, profit, and message Excel actually returns.
