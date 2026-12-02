@@ -51,4 +51,18 @@ The first two entries below were reconstructed on 2026-09-27 from retained conve
 
 **What was wrong:** I copied the carrot labor formula into MES_HRS, using TOM_HRS / 3. I also reused three tomato input names for mesclun. That gave mesclun the wrong labor input and duplicated names the workbook needed to keep distinct. My Purpose section said to maximize revenue, while my Solver instructions said to maximize season profit. That gave the builder two different objectives. My TEMP_HRS_CAP formula referenced MAX_TEMP_FIELD_HRS, which already depended on TEMP_HRS_CAP. That created a circular reference.
 
-**How it was caught:** ChatGPT flagged the copied formula and duplicate names while reviewing my table. The case’s crop table gives mesclun labor as TOM_HRS / 2, or 1.25 hours per week per bed. ChatGPT flagged the inconsistency between the two sections. The assignment’s objective is season profit after costs. ChatGPT traced the two formulas and flagged that each depended on the other. The per-worker calculation starts with TEMP_HPW * WEEKS, which gives 1,440 hours for one worker.
+## 2026-12-02 — Stage 1.2 Produced Excel file model according to specification document
+
+**What I asked:** Here is my model specification. Build the workbook it specifies exactly:
+every input a named range with the stated unit, every calculated cell a
+formula (no pasted values), the validation rules computed in the workbook,
+and the check figures treated as acceptance criteria.
+Give me the result as a downloadable .xlsx file — not a table in the chat,
+not a .csv, and not a Word or PDF document.
+If anything in the spec is ambiguous, ask me questions before you build.
+
+**What AI produced:** A 6 sheet workbook that includes the named inputs, live formulas, and validation checks from your spec. It opens at the independently verified optimum of 10 tomato, 20 carrot, and 30 mesclun beds, with $42,761.66 in season profit. Your original prediction is correctly flagged as infeasible, and the sixth tomato bed’s marginal cost matches the Farm Profit Lab within the specified $1 tolerance. 
+
+**What was wrong:** There was a question on labeling a price crossing and and asking if the native Solver runs should be recorded in desktop after delivery. Structure describes the cost of the next bed, while Calculation logic and Conventions assign marginal cost to the bed added. Using the bed-added convention, marginal cost first exceeds price at beds 11 / 11 / 7. The preceding counts are 10 / 10 / 6, your acceptance targets. Carrots and mesclun also cross back below price later. I chose to display marginal cost on the bed-added row, reporting 10 / 10 / 6 as the counts immediately before the first upward crossings, and marking any later crossings.
+
+**How it was caught:** ChatGPT flagged the details needed before it built the excel model. 
