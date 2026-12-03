@@ -75,4 +75,12 @@ If anything in the spec is ambiguous, ask me questions before you build.
 
 **What was wrong:** The two rows labeled as final Solver results still showed the starting mixes, `0 / 0 / 0` and `20 / 0 / 0`. The first mix was feasible but had a $20,000 loss. The second exceeded the farm’s labor capacity. Neither row showed the benchmark solution of 10 tomato, 20 carrot, and 30 mesclun beds.
 
-**How it was caught:** ChatGPT compared the recorded bed counts with the starting values and the published benchmark. The workbook also flagged the first run as “Feasible, differs from target” and the second as “Infeasible.” My next step is to rerun Solver from both starting points and record the bed counts, profit, and message Excel actually returns.
+## 2026-12-03 — Stage 1.3 Perfect Competition Analysis Revision
+
+**What I asked:** I shared my analysis draft and asked ChatGPT to check it against the four rubric questions, and suggest missed information and unsupported claims on all four sections. 
+
+**What AI produced:** It rewrote the four sections, moved the Excel cell citations closer to the claims they support, embedded both figures, and added a table comparing the profit from relaxing the carrot and mesclun caps.
+
+**What I did with it:** I correctly embedded the figures for the analysis document, revised misleading wording around total seasonal profit vs additional profit, showed resulting mix and profit gain per crop, and connected each dip in marginal cost to the change in hourly labor rate while the hours needed for another bed continue to rise.
+
+**How it was caught:** ChatGPT compared the recorded bed counts with the starting values and the published benchmark. The workbook also flagged the first run as “Feasible, differs from target” and the second as “Infeasible.” 
